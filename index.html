@@ -1000,6 +1000,75 @@
     font-size: 12px;
   }
 }
+
+/* VISITOR_MONITOR_WIDGET_2027 */
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.visitor-monitor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+  color: #aaa;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: .15px;
+}
+
+.visitor-monitor-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #F28A38;
+  font-weight: 800;
+  letter-spacing: .45px;
+}
+
+.visitor-monitor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #888;
+  flex: 0 0 auto;
+}
+
+.visitor-monitor[data-state="live"] .visitor-monitor-dot {
+  background: #35c779;
+  box-shadow: 0 0 6px rgba(53,199,121,.65);
+}
+
+.visitor-monitor-values {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+}
+
+.visitor-monitor-values strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.visitor-monitor-updated {
+  color: #777;
+}
+
+@media (max-width: 600px) {
+  .nav-inner > .brand-stack {
+    grid-area: logo;
+    min-width: 0;
+  }
+
+  .visitor-monitor {
+    font-size: 9px;
+    gap: 3px 8px;
+  }
+}
 </style>
 </head>
 
@@ -1021,7 +1090,7 @@
 
   <header class="navbar">
     <div class="container nav-inner">
-      <a class="logo" href="#" aria-label="ShortAkuH beranda"><img src="assets/shortakuh-logo.png" alt="" class="logo-image" width="40" height="40"><span>ShortAkuH</span></a>
+      <div class="brand-stack"><a class="logo" href="#" aria-label="ShortAkuH beranda"><img src="assets/shortakuh-logo.png" alt="" class="logo-image" width="40" height="40"><span>ShortAkuH</span></a><div class="visitor-monitor" id="visitor-monitor" data-state="offline" aria-live="polite"><span class="visitor-monitor-heading"><span class="visitor-monitor-dot"></span>VISITOR MONITOR</span><span class="visitor-monitor-values">Today: <strong id="visitor-today">--</strong> · 30 days: <strong id="visitor-month">--</strong></span><span class="visitor-monitor-updated" id="visitor-updated">Connecting...</span></div></div>
 
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#features">Fitur</a>
@@ -1377,5 +1446,51 @@
     </div>
   </footer>
 
+<script>
+(function () {
+  const monitor = document.getElementById("visitor-monitor");
+  if (!monitor) return;
+
+  const today = document.getElementById("visitor-today");
+  const month = document.getElementById("visitor-month");
+  const updated = document.getElementById("visitor-updated");
+  const endpoint = "/api/visitor-stats";
+
+  async function refreshVisitorStats() {
+    try {
+      const response = await fetch(endpoint, {
+        method: "GET",
+        headers: { "Accept": "application/json" },
+        cache: "no-store"
+      });
+
+      if (!response.ok) throw new Error("HTTP " + response.status);
+
+      const data = await response.json();
+
+      if (!Number.isFinite(data.todayVisits) ||
+          !Number.isFinite(data.last30DaysVisits)) {
+        throw new Error("Invalid visitor data");
+      }
+
+      today.textContent = data.todayVisits.toLocaleString();
+      month.textContent = data.last30DaysVisits.toLocaleString();
+      monitor.dataset.state = "live";
+
+      updated.textContent = data.updatedAt
+        ? "Updated " + new Date(data.updatedAt).toLocaleTimeString()
+        : "Updated just now";
+    } catch (_) {
+      monitor.dataset.state = "offline";
+      today.textContent = "--";
+      month.textContent = "--";
+      updated.textContent = "Analytics connection pending";
+    }
+  }
+
+  refreshVisitorStats();
+  window.setInterval(refreshVisitorStats, 300000);
+})();
+</script>
 </body>
 </html>
