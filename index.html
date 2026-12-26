@@ -131,6 +131,36 @@
       white-space: nowrap;
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .nav-donate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 15px;
+      border: 1px solid var(--orange);
+      border-radius: 8px;
+      color: var(--orange-light);
+      background: rgba(255,140,0,.08);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .nav-donate:hover {
+      color: #111;
+      border-color: var(--orange-light);
+      background: var(--orange-light);
+    }
+
     .nav-cta:hover,
     .button-primary:hover {
       background: var(--orange-light);
@@ -820,9 +850,19 @@
         display: none;
       }
 
+      .nav-actions {
+        gap: 6px;
+      }
+
       .nav-cta {
-        padding: 9px 11px;
-        font-size: 12px;
+        padding: 9px 10px;
+        font-size: 11px;
+      }
+
+      .nav-donate {
+        min-height: 36px;
+        padding: 8px 9px;
+        font-size: 11px;
       }
 
       .hero-grid {
@@ -945,7 +985,16 @@
         <a href="shcp.html">SHCP Guide</a>
       </nav>
 
-      <a class="nav-cta" href="#download">Download</a>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#download">Download</a>
+        <a class="nav-donate"
+           href="https://shortakuh.myr.id/donate/akuhteamdeveloper"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Donasi untuk AkuH Team Developer">
+          ♥ Donasi
+        </a>
+      </div>
     </div>
   </header>
 
