@@ -504,6 +504,43 @@ footer {
     transition: none !important;
   }
 }
+/* MOBILE_HEADER_RESPONSIVE_2027 */
+@media (max-width: 560px) {
+  .nav-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo logo"
+      "language home";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .nav-inner > .logo {
+    grid-area: logo;
+    min-width: 0;
+  }
+  .nav-inner > .nav-links {
+    display: none;
+  }
+  .nav-inner > .language-switch {
+    grid-area: language;
+    margin-right: 0 !important;
+    min-width: 0;
+    font-size: 12px !important;
+    gap: 6px !important;
+  }
+  .nav-inner > .button {
+    grid-area: home;
+    justify-self: end;
+    white-space: nowrap;
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
 </style>
 </head>
 

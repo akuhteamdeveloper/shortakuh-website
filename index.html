@@ -958,7 +958,49 @@
         transition: none !important;
       }
     }
-  </style>
+  /* MOBILE_HEADER_RESPONSIVE_2027 */
+@media (max-width: 600px) {
+  .nav-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "logo"
+      "actions"
+      "language";
+    align-items: center;
+    justify-content: stretch;
+    gap: 9px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .nav-inner > .logo {
+    grid-area: logo;
+    min-width: 0;
+  }
+  .nav-inner > .nav-links {
+    display: none;
+  }
+  .nav-inner > .language-switch {
+    grid-area: language;
+    justify-self: start;
+    font-size: 12px !important;
+    gap: 7px !important;
+  }
+  .nav-inner > .nav-actions {
+    grid-area: actions;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  .nav-inner > .nav-actions > .nav-cta,
+  .nav-inner > .nav-actions > .nav-donate {
+    min-height: 36px;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+}
+</style>
 </head>
 
 <body>
