@@ -126,6 +126,26 @@
       color: white;
     }
 
+    .nav-blog {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 15px;
+      border: 1px solid #F28A38;
+      border-radius: 8px;
+      color: #F28A38;
+      background: transparent;
+      font-weight: 750;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-blog:hover {
+      color: #111;
+      background: #F28A38;
+    }
+
     .nav-cta {
       padding: 10px 17px;
       border-radius: 8px;
@@ -858,6 +878,11 @@
         gap: 6px;
       }
 
+      .nav-blog {
+        min-height: 36px;
+        padding: 8px 9px;
+        font-size: 11px;
+      }
       .nav-cta {
         padding: 9px 10px;
         font-size: 11px;
@@ -1101,6 +1126,7 @@
       </nav>
 
       <div class="language-switch" aria-label="Language" style="display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap"><a href="/" aria-current="page" style="color:#F28A38;font-weight:800">Indonesia</a><span style="color:#777">|</span><a href="/en/" style="color:#bbb">English</a></div><div class="nav-actions">
+        <a class="nav-blog" href="https://shortakuh.com/blog/">BLOG</a>
         <a class="nav-cta" href="#download">Download</a>
         <a class="nav-donate"
            href="https://shortakuh.myr.id/donate/akuhteamdeveloper"
