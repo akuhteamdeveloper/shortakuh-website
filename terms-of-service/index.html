@@ -13,7 +13,10 @@ a{color:#ff9a24;text-decoration:none}
 a:hover{color:#ffc078}
 header,footer{padding:22px max(6%,calc((100% - 900px)/2));border-bottom:1px solid #292929}
 footer{border-top:1px solid #292929;border-bottom:0;color:#999;font-size:13px}
-.brand{font-weight:bold;font-size:21px;color:#ff9a24}
+.logo{display:inline-flex;align-items:center;gap:10px;color:#ffffff;font-size:26px;font-weight:800;letter-spacing:-1.2px;white-space:nowrap;text-decoration:none}
+.logo-image{display:block;width:40px;height:40px;object-fit:contain;flex:0 0 auto}
+.logo:hover{color:#ff9a24}
+@media(max-width:600px){.logo{gap:7px;font-size:22px;letter-spacing:-1px}.logo-image{width:32px;height:32px}}
 main{max-width:900px;margin:55px auto;padding:0 24px 70px}
 h1{font-size:40px;line-height:1.2;color:#ff9a24}
 h2{font-size:21px;color:#ffad45;margin-top:32px}
@@ -23,7 +26,7 @@ p,li{color:#c9c9c9}
 </style>
 </head>
 <body>
-<header><a class="brand" href="https://shortakuh.com/">ShortAkuH</a></header>
+<header><a class="logo" href="/" aria-label="ShortAkuH beranda"><img src="../assets/shortakuh-logo.png" alt="" class="logo-image" width="40" height="40"><span>ShortAkuH</span></a></header>
 <main>
 <h1>Terms of Service</h1>
 <div class="date">Last updated: December 28, 2026</div>
