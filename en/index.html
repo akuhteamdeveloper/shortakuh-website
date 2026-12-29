@@ -1000,7 +1000,28 @@
         transition: none !important;
       }
     }
-  /* MOBILE_HEADER_RESPONSIVE_2027 */
+  /* BLOG NAV BUTTON */
+.nav-blog {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid #F28A38;
+  border-radius: 8px;
+  color: #F28A38;
+  background: transparent;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+.nav-blog:hover {
+  background: #F28A38;
+  color: #111;
+}
+
+/* MOBILE_HEADER_RESPONSIVE_2027 */
 @media (max-width: 600px) {
   .nav-inner {
     display: grid;
@@ -1015,40 +1036,23 @@
     padding-top: 10px;
     padding-bottom: 10px;
   }
-  .nav-inner > .logo {
+
+  .nav-inner > .brand-stack {
     grid-area: logo;
     min-width: 0;
   }
-  .nav-inner > .nav-links {
 
-.nav-blog {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:40px;
-  padding:9px 15px;
-  border:1px solid #F28A38;
-  border-radius:8px;
-  color:#F28A38;
-  background:transparent;
-  font-weight:750;
-  white-space:nowrap;
-  text-decoration:none;
-  transition:background .2s ease,color .2s ease;
-}
-.nav-blog:hover {
-  background:#F28A38;
-  color:#111;
-}
-.nav-links {
+  .nav-inner > .nav-links {
     display: none;
   }
+
   .nav-inner > .language-switch {
     grid-area: language;
     justify-self: start;
     font-size: 12px !important;
     gap: 7px !important;
   }
+
   .nav-inner > .nav-actions {
     grid-area: actions;
     justify-content: flex-start;
@@ -1056,6 +1060,7 @@
     gap: 8px;
     min-width: 0;
   }
+
   .nav-inner > .nav-actions > .nav-cta,
   .nav-inner > .nav-actions > .nav-donate {
     min-height: 36px;
@@ -1063,24 +1068,26 @@
     font-size: 12px;
   }
 }
-
 /* VISITOR_MONITOR_WIDGET_2027 */
 .brand-stack {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 4px;
   flex: 0 0 auto;
+  min-width: 0;
 }
 
 .visitor-monitor {
   display: flex;
+  width: 100%;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 5px 9px;
   color: #aaa;
   font-size: 10px;
-  line-height: 1.4;
+  line-height: 1.45;
   letter-spacing: .15px;
 }
 
@@ -1121,6 +1128,15 @@
   color: #777;
 }
 
+.visitor-monitor-countries {
+  flex-basis: 100%;
+  color: #aaa;
+  padding-left: 11px;
+}
+
+.visitor-monitor-countries strong {
+  color: #F28A38;
+}
 @media (max-width: 600px) {
   .nav-inner > .brand-stack {
     grid-area: logo;
