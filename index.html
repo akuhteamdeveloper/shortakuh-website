@@ -1524,8 +1524,11 @@
         if (topFive.length) {
           topFive.forEach((item, index) => {
             if (index > 0) countries.appendChild(document.createTextNode(" · "));
+            const countryCode = String(item.country || "").trim().toUpperCase();
+            const flag = /^[A-Z]{2}$/.test(countryCode) ? String.fromCodePoint(...[...countryCode].map(char => 127397 + char.charCodeAt(0))) : "🌐";
+            countries.appendChild(document.createTextNode(flag + " "));
             const name = document.createElement("strong");
-            name.textContent = item.country || "Unknown";
+            name.textContent = countryCode || "Unknown";
             countries.appendChild(name);
             countries.appendChild(document.createTextNode(" " + Number(item.visits || 0).toLocaleString()));
           });
