@@ -1083,6 +1083,15 @@
   color: #777;
 }
 
+.visitor-monitor-countries {
+  flex-basis: 100%;
+  color: #aaa;
+  padding-left: 11px;
+}
+.visitor-monitor-countries strong {
+  color: #F28A38;
+}
+
 @media (max-width: 600px) {
   .nav-inner > .brand-stack {
     grid-area: logo;
@@ -1116,7 +1125,7 @@
 
   <header class="navbar">
     <div class="container nav-inner">
-      <div class="brand-stack"><a class="logo" href="#" aria-label="ShortAkuH beranda"><img src="assets/shortakuh-logo.png" alt="" class="logo-image" width="40" height="40"><span>Short<span class="brand-accent">AkuH</span></span></a><div class="visitor-monitor" id="visitor-monitor" data-state="offline" aria-live="polite"><span class="visitor-monitor-heading"><span class="visitor-monitor-dot"></span>VISITOR MONITOR</span><span class="visitor-monitor-values">Today: <strong id="visitor-today">--</strong> · 30 days: <strong id="visitor-month">--</strong></span><span class="visitor-monitor-updated" id="visitor-updated">Connecting...</span></div></div>
+      <div class="brand-stack"><a class="logo" href="#" aria-label="ShortAkuH beranda"><img src="assets/shortakuh-logo.png" alt="" class="logo-image" width="40" height="40"><span>Short<span class="brand-accent">AkuH</span></span></a><div class="visitor-monitor" id="visitor-monitor" data-state="offline" aria-live="polite"><span class="visitor-monitor-heading"><span class="visitor-monitor-dot"></span>VISITOR MONITOR</span><span class="visitor-monitor-values">Today: <strong id="visitor-today">--</strong> · 30 days: <strong id="visitor-month">--</strong></span><span class="visitor-monitor-updated" id="visitor-updated">Connecting...</span><span class="visitor-monitor-countries" id="visitor-countries">Top countries: --</span></div></div>
 
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#features">Fitur</a>
@@ -1483,6 +1492,7 @@
   const today = document.getElementById("visitor-today");
   const month = document.getElementById("visitor-month");
   const updated = document.getElementById("visitor-updated");
+  const countries = document.getElementById("visitor-countries");
   const endpoint = "/api/visitor-stats";
 
   async function refreshVisitorStats() {
@@ -1504,6 +1514,22 @@
 
       today.textContent = data.todayVisits.toLocaleString();
       month.textContent = data.last30DaysVisits.toLocaleString();
+      if (countries && Array.isArray(data.topCountries)) {
+        const topFive = data.topCountries.slice(0, 5);
+        countries.replaceChildren();
+        countries.appendChild(document.createTextNode("Top 5 countries: "));
+        if (topFive.length) {
+          topFive.forEach((item, index) => {
+            if (index > 0) countries.appendChild(document.createTextNode(" · "));
+            const name = document.createElement("strong");
+            name.textContent = item.country || "Unknown";
+            countries.appendChild(name);
+            countries.appendChild(document.createTextNode(" " + Number(item.visits || 0).toLocaleString()));
+          });
+        } else {
+          countries.textContent = "Top 5 countries: No data";
+        }
+      }
       monitor.dataset.state = "live";
 
       updated.textContent = data.updatedAt
@@ -1514,6 +1540,7 @@
       today.textContent = "--";
       month.textContent = "--";
       updated.textContent = "Analytics connection pending";
+      if (countries) countries.textContent = "Top 5 countries: unavailable";
     }
   }
 
