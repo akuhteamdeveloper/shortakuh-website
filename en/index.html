@@ -114,7 +114,28 @@
       color: var(--orange);
     }
 
-    .nav-links {
+
+/* BLOG NAV BUTTON */
+.nav-blog {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:9px 15px;
+  border:1px solid #F28A38;
+  border-radius:8px;
+  color:#F28A38;
+  background:transparent;
+  font-weight:750;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease;
+}
+.nav-blog:hover {
+  background:#F28A38;
+  color:#111;
+}
+.nav-links {
       display: flex;
       align-items: center;
       gap: 30px;
@@ -845,7 +866,28 @@
         height: 32px;
       }
 
-      .nav-links {
+
+/* BLOG NAV BUTTON */
+.nav-blog {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:9px 15px;
+  border:1px solid #F28A38;
+  border-radius:8px;
+  color:#F28A38;
+  background:transparent;
+  font-weight:750;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease;
+}
+.nav-blog:hover {
+  background:#F28A38;
+  color:#111;
+}
+.nav-links {
         gap: 12px;
         font-size: 12px;
       }
@@ -978,6 +1020,27 @@
     min-width: 0;
   }
   .nav-inner > .nav-links {
+
+.nav-blog {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:9px 15px;
+  border:1px solid #F28A38;
+  border-radius:8px;
+  color:#F28A38;
+  background:transparent;
+  font-weight:750;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease;
+}
+.nav-blog:hover {
+  background:#F28A38;
+  color:#111;
+}
+.nav-links {
     display: none;
   }
   .nav-inner > .language-switch {
@@ -1070,6 +1133,40 @@
   }
 }
 .brand-accent{color:#F28A38!important}
+
+/* VISITOR_MONITOR_LAYOUT_ALIGNMENT_2027 */
+@media (min-width: 601px) {
+  .nav-inner {
+    min-height: 122px;
+    align-items: center;
+  }
+  .nav-inner > .brand-stack {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .nav-inner > .brand-stack > .visitor-monitor {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: max-content;
+    max-width: min(520px, 75vw);
+    z-index: 12;
+  }
+}
+@media (max-width: 600px) {
+  .nav-inner > .brand-stack {
+    grid-area: logo;
+    min-width: 0;
+    width: 100%;
+  }
+  .nav-inner > .brand-stack > .visitor-monitor {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 5px;
+  }
+}
 </style>
 </head>
 
@@ -1091,7 +1188,7 @@
 
   <header class="navbar">
     <div class="container nav-inner">
-      <div class="brand-stack"><a class="logo" href="#" aria-label="ShortAkuH home"><img src="../assets/shortakuh-logo.png" alt="" class="logo-image" width="40" height="40"><span>Short<span class="brand-accent">AkuH</span></span></a><div class="visitor-monitor" id="visitor-monitor" data-state="offline" aria-live="polite"><span class="visitor-monitor-heading"><span class="visitor-monitor-dot"></span>VISITOR MONITOR</span><span class="visitor-monitor-values">Today: <strong id="visitor-today">--</strong> · 30 days: <strong id="visitor-month">--</strong></span><span class="visitor-monitor-updated" id="visitor-updated">Connecting...</span></div></div>
+      <div class="brand-stack"><a class="logo" href="#" aria-label="ShortAkuH home"><img src="../assets/shortakuh-logo.png" alt="" class="logo-image" width="40" height="40"><span>Short<span class="brand-accent">AkuH</span></span></a><div class="visitor-monitor" id="visitor-monitor" data-state="offline" aria-live="polite"><span class="visitor-monitor-heading"><span class="visitor-monitor-dot"></span>VISITOR MONITOR</span><span class="visitor-monitor-values">Today: <strong id="visitor-today">--</strong> · 30 days: <strong id="visitor-month">--</strong></span><span class="visitor-monitor-updated" id="visitor-updated">Connecting...</span><span class="visitor-monitor-countries" id="visitor-countries">Top 5 countries: --</span></div></div>
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
@@ -1102,6 +1199,7 @@
       </nav>
 
       <div class="language-switch" aria-label="Language" style="display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap"><a href="/" style="color:#bbb">Indonesia</a><span style="color:#777">|</span><a href="/en/" aria-current="page" style="color:#F28A38;font-weight:800">English</a></div><div class="nav-actions">
+        <a class="nav-blog" href="https://shortakuh.com/blog/">BLOG</a>
         <a class="nav-cta" href="#download">Download</a>
         <a class="nav-donate"
            href="https://shortakuh.myr.id/donate/akuhteamdeveloper"
@@ -1455,6 +1553,7 @@
   const today = document.getElementById("visitor-today");
   const month = document.getElementById("visitor-month");
   const updated = document.getElementById("visitor-updated");
+  const countries = document.getElementById("visitor-countries");
   const endpoint = "/api/visitor-stats";
 
   async function refreshVisitorStats() {
@@ -1476,6 +1575,35 @@
 
       today.textContent = data.todayVisits.toLocaleString();
       month.textContent = data.last30DaysVisits.toLocaleString();
+      if (countries && Array.isArray(data.topCountries)) {
+        const topFive = data.topCountries.slice(0, 5);
+        countries.replaceChildren();
+        countries.appendChild(document.createTextNode("Top 5 countries: "));
+        if (topFive.length) {
+          topFive.forEach((item, index) => {
+            if (index > 0) countries.appendChild(document.createTextNode(" · "));
+            const countryCode = String(item.country || "").trim().toUpperCase();
+            if (!/^[A-Z]{2}$/.test(countryCode)) return;
+            const flagImage = document.createElement("img");
+            flagImage.src = "https://flagcdn.com/20x15/" + countryCode.toLowerCase() + ".png";
+            flagImage.width = 20;
+            flagImage.height = 15;
+            flagImage.alt = countryCode + " flag";
+            flagImage.title = countryCode;
+            flagImage.loading = "lazy";
+            flagImage.style.cssText = "width:20px;height:15px;object-fit:cover;vertical-align:-3px;";
+            flagImage.onerror = () => { flagImage.replaceWith(document.createTextNode("🌐")); };
+            countries.appendChild(flagImage);
+            countries.appendChild(document.createTextNode(" "));
+            const name = document.createElement("strong");
+            name.textContent = countryCode;
+            countries.appendChild(name);
+            countries.appendChild(document.createTextNode(" " + Number(item.visits || 0).toLocaleString()));
+          });
+        } else {
+          countries.textContent = "Top 5 countries: No data";
+        }
+      }
       monitor.dataset.state = "live";
 
       updated.textContent = data.updatedAt

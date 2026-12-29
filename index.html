@@ -16,7 +16,7 @@
   <link rel="icon" href="assets/shortakuh-logo.png" type="image/png">
 
   <title>ShortAkuH — Create More. Edit Less.</title>
-  
+
   <!-- Google Analytics - ShortAkuH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RDB0E13BN7"></script>
 <script>
@@ -1107,6 +1107,40 @@
   }
 }
 .brand-accent{color:#F28A38!important}
+
+/* VISITOR_MONITOR_LAYOUT_ALIGNMENT_2027 */
+@media (min-width: 601px) {
+  .nav-inner {
+    min-height: 122px;
+    align-items: center;
+  }
+  .nav-inner > .brand-stack {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .nav-inner > .brand-stack > .visitor-monitor {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: max-content;
+    max-width: min(520px, 75vw);
+    z-index: 12;
+  }
+}
+@media (max-width: 600px) {
+  .nav-inner > .brand-stack {
+    grid-area: logo;
+    min-width: 0;
+    width: 100%;
+  }
+  .nav-inner > .brand-stack > .visitor-monitor {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 5px;
+  }
+}
 </style>
 </head>
 
@@ -1205,7 +1239,7 @@
           <p class="preview-note">Tampilan aplikasi ShortAkuH</p>
         </div>
         </div>
-      
+
     </section>
 
     <section class="trust-strip" aria-label="Karakteristik aplikasi">
@@ -1460,7 +1494,7 @@
         <p>© 2026 ShortAkuH. All rights reserved.</p>
       </div>
 
-      
+
       <div class="footer-links">
         <a href="https://shortakuh.com"
            target="_blank" rel="noopener noreferrer">
